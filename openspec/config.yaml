@@ -1,0 +1,22 @@
+schema: spec-driven
+
+context: |
+  - The extension must install by loading the repository folder unpacked: no build step.
+  - Supported browsers are Chromium-based only. Firefox and Safari are out of scope.
+  - Notes are private: they are stored only in the browser's sync storage. The extension sends no
+    data to any server.
+  - Notes and settings already saved by users must keep working. Keep the storage key formats and
+    the manifest "key", or plan a migration.
+  - Booking.com's markup and embedded data are undocumented and can change at any time. When
+    something is missing or ambiguous, leave it out or say it is not stated. Never guess a value.
+  - Booking.com's pages can be in any language. Do not recognise page content by its wording.
+  - Every feature has its own switch in the popup, on by default, that takes effect without
+    reloading the page.
+
+rules:
+  specs:
+    - Cover what happens when the feature is switched off and when Booking.com's data is missing.
+    - State which pages are affected (property page, search results, list beside the map).
+  tasks:
+    - Include a README update when behaviour visible to users changes.
+    - There are no automated tests, so include manual checks on live Booking.com pages, naming the pages to check.

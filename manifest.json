@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "Booking Better",
+  "version": "1.3.3",
+  "description": "Adds floors, unit prices, notes, undesirable marks, clean links and dark mode to Booking.com, and hides its sales pressure.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAt4zScM4lcXDEg/a0QUmmB7BYImE/v65xr4Gq5A9eKmwen/HKVVcz7ZGXFV8cZWxfKorp1tESsKn4xnRIFvTQrpzqwx8eSYrrvOIaMyucbrsCJBocsXXWyoCMPJfRHlfzXDvZ604Iz0Nt/hzTFOvnJOwJmrnXVxfAvRU3IiwjH5UH2GD71/q2XzdZwYunsDFXtB+XTobG4qywTQE/vKJTdLqPf2xeL5EqKB90EO2v0Nb5En/srNtmHk4Mcrg3LIlH6VMqQtje3u5pn308nwNABu/5gMgcsvKxFo70WG0oIJwR40/2acF02XOrcboyYPRB7xJgyvYvzd/LECtKFAV4yQIDAQAB",
+  "icons": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png" },
+  "permissions": ["storage"],
+  "content_scripts": [
+    {
+      "matches": ["https://*.booking.com/*"],
+      "js": ["shared.js", "color-mode.js", "dark-repair.js"],
+      "css": ["dark.css"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["https://*.booking.com/*"],
+      "js": ["page-data.js", "content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "Booking Better",
+    "default_popup": "popup.html"
+  }
+}

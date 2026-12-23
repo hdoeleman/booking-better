@@ -1,0 +1,173 @@
+/* Repairs for the parts of Booking.com's pages that its own dark theme leaves light.
+   color-mode.js sets .bb-dark only while that theme is in use. */
+.bb-dark {
+  color-scheme: dark;
+}
+
+/* A light document in a frame keeps its transparent background only with a light frame. */
+.bb-dark iframe {
+  color-scheme: light;
+}
+
+/* #bb-none matches nothing. It makes this rule stronger than Booking.com's rule for the page's id. */
+.bb-dark body:not(#bb-none) {
+  background: var(--bui_color_background_base) !important;
+  color: var(--bui_color_foreground);
+}
+
+/* The search box with its calendar, the review score card and the footer take their background
+   from a variable that is white in both themes. */
+.bb-dark [data-testid^="searchbox-layout"],
+.bb-dark [data-testid="searchbox-datepicker"],
+.bb-dark #reviewFloater,
+.bb-dark #footer_menu_track {
+  --bui_color_white: var(--bui_color_background_base);
+}
+
+/* The space around the cards in the search results. */
+.bb-dark #SearchResultsDesktop div:has(> div > [data-testid="property-card"]) {
+  background: none;
+}
+
+/* The map with the filters and the list beside it. */
+.bb-dark div:has(> [data-testid="map-overlay-container"]),
+.bb-dark [data-testid="map-overlay-container"],
+.bb-dark [data-testid="map-overlay-container"] > div,
+.bb-dark [data-testid="map-overlay-container"] > div > div {
+  background-color: var(--bui_color_background_base);
+}
+
+.bb-dark [data-testid="property-list-map-card"] {
+  background-color: var(--bui_color_background_elevation_one);
+}
+
+.bb-dark [data-testid="property-list-map-card"]:hover {
+  background-color: var(--bui_color_background_elevation_two);
+}
+
+.bb-dark [data-testid="property-list-map-card"] [data-testid="wishlist-icon"],
+.bb-dark .bypass_menu {
+  background-color: var(--bui_color_background_base);
+}
+
+/* The popups on the map: the text below the photo of a city, and the button that closes a property. */
+.bb-dark [data-testid="info-window-wrapper"] div:has(> picture) + div,
+.bb-dark [data-testid="info-window-wrapper"] [data-testid="close-button"] {
+  background-color: var(--bui_color_background_elevation_one);
+  color: var(--bui_color_foreground);
+}
+
+/* The cookie banner and the cookie settings, which have fixed light colours. */
+.bb-dark #onetrust-banner-sdk,
+.bb-dark #onetrust-pc-sdk,
+.bb-dark #onetrust-pc-sdk .category-menu-switch-handler {
+  background-color: var(--bui_color_background_elevation_one) !important;
+}
+
+.bb-dark #onetrust-pc-sdk .ot-host-info:not(#bb-none),
+.bb-dark #onetrust-pc-sdk .category-menu-switch-handler.ot-active-menu {
+  background-color: var(--bui_color_background_elevation_two) !important;
+}
+
+.bb-dark #onetrust-consent-sdk :is(h2, h3, h4, p, li, label, #onetrust-policy-text) {
+  color: var(--bui_color_foreground) !important;
+}
+
+.bb-dark #onetrust-consent-sdk a:not(#bb-none),
+.bb-dark #onetrust-consent-sdk .ot-link-btn:not(#bb-none),
+.bb-dark #onetrust-consent-sdk .ot-always-active:not(#bb-none),
+.bb-dark #onetrust-consent-sdk #onetrust-pc-btn-handler {
+  color: var(--bui_color_action_foreground) !important;
+}
+
+/* The close button and the arrows are dark images. */
+.bb-dark #onetrust-pc-sdk .ot-close-icon,
+.bb-dark #onetrust-pc-sdk svg {
+  filter: invert(1);
+}
+
+/* Attractions, on the property page and in the search results. */
+.bb-dark .csxp-card-default-supply-wrapper {
+  background-color: var(--bui_color_background_elevation_one);
+}
+
+.bb-dark .csxp-card-default-supply-wrapper .button--striked-price {
+  color: var(--bui_color_destructive_foreground) !important;
+}
+
+.bb-dark .csxp-card-default-supply-wrapper .caption-text-inner {
+  color: var(--bui_color_constructive_foreground) !important;
+}
+
+/* Property page: who manages the property, and "The best of <city>". */
+.bb-dark [data-testid="PropertySectionsBelowRoomsTable-wrapper"] div:has(> [data-testid="trader-information-modal-button"]),
+.bb-dark [data-testid="best-of-property-accordion"] {
+  background-color: var(--bui_color_action_background_alt);
+}
+
+/* Icons with a fixed dark colour in the room table and above the attractions. */
+.bb-dark .hprt-roomtype-occupancy-info svg,
+.bb-dark .hprt-facilities-block svg,
+.bb-dark .hprt-conditions-bui .bui-list__icon svg,
+.bb-dark [data-testid="policy-icon"] svg[class*="non_refundable"],
+.bb-dark .csxp-shelf-header__inline-tooltip-container svg {
+  fill: currentColor !important;
+}
+
+.bb-dark .only_x_left {
+  color: var(--bui_color_destructive_foreground) !important;
+}
+
+.bb-dark .genius-footer-signature__copy {
+  color: var(--bui_color_foreground_alt);
+}
+
+/* The search box of older pages has labels on yellow. */
+.bb-dark .sb-searchbox__label {
+  color: #1a1a1a;
+}
+
+/* What dark-repair.js found: light surfaces and lines, and text and icons that are too dark. */
+.bb-dark [data-bb-measure],
+.bb-dark [data-bb-surface],
+.bb-dark [data-bb-color],
+.bb-dark [data-bb-border] {
+  transition: none !important;
+}
+
+.bb-dark [data-bb-surface] {
+  background-color: var(--bui_color_background_elevation_one, #242424) !important;
+}
+
+.bb-dark [data-bb-surface="clear"] {
+  background-color: transparent !important;
+}
+
+.bb-dark [data-bb-color="text"] {
+  color: var(--bui_color_foreground, #f5f5f5) !important;
+}
+
+.bb-dark [data-bb-color="red"] {
+  color: var(--bui_color_destructive_foreground, #e56b74) !important;
+}
+
+.bb-dark [data-bb-color="green"] {
+  color: var(--bui_color_constructive_foreground, #4fbf67) !important;
+}
+
+.bb-dark [data-bb-color="blue"] {
+  color: var(--bui_color_action_foreground, #57a6f4) !important;
+}
+
+.bb-dark [data-bb-color="icon"] {
+  fill: var(--bui_color_foreground, #f5f5f5) !important;
+}
+
+.bb-dark [data-bb-border] {
+  border-color: var(--bui_color_border_alt, #474747) !important;
+}
+
+.bb-dark [data-bb-border="line"]::before,
+.bb-dark [data-bb-border="line"]::after {
+  background-color: var(--bui_color_border_alt, #474747) !important;
+}

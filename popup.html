@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Booking Better</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --text: #222; --muted: #666; --background: #fff; --hover: #f3f3f3;
+      --link: #006ce4; --danger: #c00; --line: #ddd; --border: #ccc;
+    }
+    :root.dark {
+      color-scheme: dark;
+      --text: #ededed; --muted: #b0b0b0; --background: #1a1a1a; --hover: #333;
+      --link: #57a6f4; --danger: #ff8a8a; --line: #444; --border: #8a8a8a;
+    }
+    body { width: 340px; margin: 0; padding: 12px; font: 13px/1.4 system-ui, sans-serif; color: var(--text); background: var(--background); }
+    h1 { font-size: 15px; margin: 0 0 10px; }
+    h2 { font-size: 13px; margin: 14px 0 4px; }
+    fieldset { display: flex; gap: 16px; margin: 0 0 8px; padding: 0; border: 0; }
+    legend { padding: 0; margin-bottom: 4px; font-weight: 600; }
+    label { display: flex; gap: 6px; align-items: center; margin-bottom: 6px; cursor: pointer; }
+    ul { list-style: none; margin: 0; padding: 0; max-height: 300px; overflow-y: auto; border-top: 1px solid var(--line); }
+    li { padding: 6px 0; border-bottom: 1px solid var(--line); }
+    li div { display: flex; gap: 8px; align-items: center; }
+    a { flex: 1; color: var(--link); text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    a:hover { text-decoration: underline; }
+    p { margin: 2px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+    button { border: 1px solid var(--border); background: var(--background); color: var(--text); border-radius: 4px; cursor: pointer; padding: 2px 8px; }
+    button:hover { background: var(--hover); }
+    #remove-marks { margin-top: 8px; border-color: var(--danger); color: var(--danger); }
+    #error { color: var(--danger); }
+    .empty { color: var(--muted); }
+  </style>
+</head>
+<body>
+  <h1>Booking Better</h1>
+  <fieldset id="modes">
+    <legend>Color mode</legend>
+  </fieldset>
+  <div id="switches"></div>
+  <h2>Notes</h2>
+  <ul id="notes"></ul>
+  <h2>Undesirable properties (<span id="mark-count">0</span>)</h2>
+  <label><input type="checkbox" id="hide-marked"> Hide them instead of dimming them</label>
+  <ul id="marks"></ul>
+  <button id="remove-marks" hidden>Remove all marks</button>
+  <p id="error" role="alert"></p>
+  <script src="shared.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
